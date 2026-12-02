@@ -1,0 +1,14 @@
+{
+  "description": "WhyMoved — Solana token move explainer & risk check agent, powered by CoinGecko market data and live Solana RPC reads.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "whymoved",
+  "scripts": {
+    "demo": "node --env-file-if-exists=.env src/index.js DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "start": "node src/index.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
