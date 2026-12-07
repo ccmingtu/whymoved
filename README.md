@@ -20,14 +20,30 @@ Requires Node ≥ 20. Zero npm dependencies — only built-in `fetch`.
 
 Optional env vars (`.env.example`): `COINGECKO_API_KEY` (Demo/Analyst key raises rate limits and unlocks onchain pool data), `SOLANA_RPC_URL` (defaults to public endpoints with automatic failover).
 
-## How the CoinGecko API drives it
+## Screenshots
+
+From live runs on 2026-12-04 (the same runs shown in the demo video; full text reports are in `docs/reports/`).
+
+**BONK — move attribution:** −1.41% while SOL rose 3.88%, volume 1.24× its 30-day median, 30th-percentile move → "No unusual move detected".
+
+![BONK move attribution](docs/screenshots/bonk-attribution.png)
+
+**BONK — onchain risk check:** authorities revoked, but top-10 accounts hold 40.7% and DEX liquidity is only 0.8% of market cap (red flag).
+
+![BONK onchain risk flags](docs/screenshots/bonk-risk-flags.png)
+
+**KLED ($12.1M) — a real mover:** +36.13% on 2.13× median volume, 100th-percentile move → "Volume-backed breakout", liquidity still flagged at 3.6%.
+
+![KLED volume-backed breakout](docs/screenshots/kled-breakout.png)
+
+## How CoinGecko API is used
 
 - `coins/solana/contract/{mint}` resolves a mint address to a coin.
 - `coins/markets` provides price, market cap, volume, 24h/7d/30d changes (token + SOL benchmark in one call).
 - `coins/{id}/market_chart` (30d) feeds the anomaly detector: volume-multiple vs median and the daily-move percentile.
 - `onchain/networks/solana/tokens/{mint}` adds DEX liquidity for the liquidity/market-cap risk ratio.
 
-## How it uses Solana
+## How Solana is used
 
 Read-only JSON-RPC against mainnet: `getAccountInfo` (parsed SPL mint: mint/freeze authorities, supply), `getTokenLargestAccounts` + `getTokenSupply` (holder concentration). No keys, no transactions — the agent never touches funds.
 
